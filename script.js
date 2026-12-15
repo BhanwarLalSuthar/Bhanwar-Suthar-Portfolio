@@ -39,7 +39,3 @@ if (navigator.clipboard?.writeText) {
     clearStatus = setTimeout(() => { status.textContent = '' }, 2500)
   })
 }
-
-const printProfile = document.querySelector('#print')
-printProfile.hidden = false
-printProfile.addEventListener('click', () => window.print())

@@ -182,11 +182,3 @@ footer { border: none; padding-bottom: 24px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 24px 0 0; font-size: 16px; }
 dt { font-weight: 600; color: var(--ink); }
 dd { margin: 0; }
-#print:not([hidden]) {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  width: auto;
-  font: 550 14px 'DM Sans', sans-serif;
-}
-#print:hover { text-decoration: underline; text-underline-offset: 4px; }
