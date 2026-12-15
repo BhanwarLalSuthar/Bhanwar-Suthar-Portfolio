@@ -1,12 +1,6 @@
 # Bhanwar Lal Suthar — Portfolio
 
-My software development portfolio, illustrated with day and night views of Jodhpur. Each project links to its source and includes a short note on an engineering decision.
-
-| Selected work | Engineering notes |
-| --- | --- |
-| [Offline-First Reading Assistant](https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant) · [Demo](https://offline-first-reading-assistant.vercel.app/) | Drawing with Canvas, storing annotations in IndexedDB and simulating sync |
-| [Smart Meeting Planner](https://github.com/BhanwarLalSuthar/smart-meeting-planner) | Finding shared gaps across calendars in Python and Django |
-| [Web to Post](https://github.com/BhanwarLalSuthar/web-to-post) | Sharing a research summary across parallel writing prompts in Flask |
+A personal portfolio for a software developer based in Bangalore, India. It includes professional experience, selected projects with engineering notes, technical skills and contact details.
 
 ## Local preview
 
@@ -14,10 +8,10 @@ Run `python3 -m http.server 3000 --bind 127.0.0.1` from the repository root and 
 
 ## Maintenance
 
-- Edit the text, links and project notes in `index.html`. The project illustrations are three stacked panels in `assets/projects.webp`.
-- Base styles and theme colors live in `style.css`. Responsive layouts live in `mediaqueries.css`.
-- `script.js` controls the theme, mobile navigation, India time and email copy button. Project notes use native HTML disclosure controls.
-- Fonts are served locally. The SIL Open Font Licenses for Jersey 10, DM Sans and IBM Plex Mono are in `assets/fonts/`.
-- Publish the repository root as a static site. No build command or API keys are required.
+- Edit the introduction, professional experience, projects and contact details in `index.html`. The same content is used when visitors print or save the profile as a PDF.
+- Layout and theme colors live in `style.css`. Responsive and print styles live in `mediaqueries.css`.
+- `script.js` controls the theme, email copy button and print action. Navigation and project notes work without JavaScript.
+- DM Sans, Newsreader and Mrs Saint Delafield are served locally with their SIL Open Font Licenses in `assets/fonts/`.
+- Publish the repository root as a static site. No build step or API keys are required.
 
 [GitHub](https://github.com/BhanwarLalSuthar) · [LinkedIn](https://www.linkedin.com/in/bhanwar-lal-suthar/)

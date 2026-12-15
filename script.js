@@ -13,34 +13,6 @@ theme.addEventListener('click', () => {
   }
 })
 
-const localTime = new Intl.DateTimeFormat('en-US', {
-  hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata'
-})
-const clock = document.querySelector('#clock')
-function showTime() {
-  clock.textContent = localTime.format(new Date()) + ' IST'
-}
-showTime()
-setInterval(showTime, 10000)
-
-const menu = document.querySelector('#menu')
-const navigation = document.querySelector('#navigation')
-menu.hidden = false
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', open)
-  if (open) navigation.querySelector('a').focus()
-}
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'))
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    setMenu(false)
-    menu.focus()
-  }
-})
-
 const copy = document.querySelector('#copy')
 if (navigator.clipboard?.writeText) {
   const status = document.querySelector('.email [role="status"]')
@@ -57,3 +29,7 @@ if (navigator.clipboard?.writeText) {
     clearStatus = setTimeout(() => { status.textContent = '' }, 2500)
   })
 }
+
+const printProfile = document.querySelector('#print')
+printProfile.hidden = false
+printProfile.addEventListener('click', () => window.print())
