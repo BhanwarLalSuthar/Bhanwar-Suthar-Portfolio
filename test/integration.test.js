@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {hashPassword} from '../server/auth.js';
+test('API authorization, project CRUD, contact and logout', {skip:!process.env.TEST_DATABASE_URL,timeout:30000}, async(t)=>{
+ const port=3099,origin='http://localhost:'+port,password='test-only-password-123';
+ const env={...process.env,DATABASE_URL:process.env.TEST_DATABASE_URL,ADMIN_EMAIL:'test@example.com',ADMIN_PASSWORD_HASH:await hashPassword(password),NODE_ENV:'development',APP_ORIGIN:origin,PORT:String(port),TRUST_PROXY:'0'};
+ await new Promise((resolve,reject)=>{const p=spawn(process.execPath,['server/migrate.js'],{env,stdio:'inherit'});p.on('exit',code=>code===0?resolve():reject(new Error('Migration failed')));p.on('error',reject);});
+ const server=spawn(process.execPath,['server/index.js'],{env,stdio:'inherit'});
+ t.after(()=>server.kill());
+ for(let i=0;i<100;i++){try{if((await fetch(origin+'/api/health')).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
+ const request=(p,method='GET',body,cookie,customOrigin=origin)=>fetch(origin+'/api'+p,{method,headers:{'Content-Type':'application/json',Origin:customOrigin,...(cookie?{Cookie:cookie}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+ assert.equal((await request('/admin/projects')).status,401);
+ assert.equal((await request('/auth/login','POST',{email:env.ADMIN_EMAIL,password:'wrong'})).status,401);
+ const login=await request('/auth/login','POST',{email:env.ADMIN_EMAIL,password});assert.equal(login.status,200);
+ const header=login.headers.get('set-cookie');assert.match(header,/HttpOnly/i);assert.match(header,/SameSite=Strict/i);const cookie=header.split(';')[0];
+ assert.equal((await (await request('/auth/me','GET',undefined,cookie)).json()).authenticated,true);
+ const data={title:'CI test',description:'Test project',stack:['Node.js'],repo_url:'',demo_url:'',featured:false,position:99};
+ assert.equal((await request('/admin/projects','POST',data,cookie,'https://evil.example')).status,403);
+ const created=await request('/admin/projects','POST',data,cookie);assert.equal(created.status,201);
+ const project=await created.json();
+ assert.equal((await request('/admin/projects/'+project.id,'PUT',{...data,title:'CI updated'},cookie)).status,200);
+ assert.equal((await request('/admin/projects/'+project.id,'DELETE',undefined,cookie)).status,200);
+ assert.equal((await request('/contact','POST',{name:'Test',email:'test@example.com',message:'CI test enquiry'})).status,201);
+ const enquiries=await (await request('/admin/enquiries','GET',undefined,cookie)).json();
+ const enquiry=enquiries.find(e=>e.message==='CI test enquiry');assert.ok(enquiry);
+ assert.equal((await request('/admin/enquiries/'+enquiry.id,'DELETE',undefined,cookie)).status,200);
+ assert.equal((await request('/auth/logout','POST',undefined,cookie)).status,200);
+ assert.equal((await request('/admin/projects','GET',undefined,cookie)).status,401);
+});
