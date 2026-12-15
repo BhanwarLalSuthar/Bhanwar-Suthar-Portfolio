@@ -478,3 +478,5 @@ footer p {
   text-align: center;
   font-size: 25px;
 }
+/* Keep the portfolio portrait aligned with the GitHub account avatar. */
+.profile-avatar { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; aspect-ratio: 1; }
