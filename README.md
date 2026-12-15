@@ -1,33 +1,18 @@
 # Bhanwar Lal Suthar — Portfolio
 
-Personal portfolio for selected software engineering work.
+A personal portfolio for a software developer based in Bangalore, India. It covers professional experience, education, recognition, technical skills, four projects with expandable engineering notes and contact details.
 
-## Focus
+## Local preview
 
-I am a Software Developer focused on building full-stack applications and backend systems with React, TypeScript, Node.js, PostgreSQL and Python, with growing interest in scalable systems and practical GenAI applications.
+Run `python3 -m http.server 3000 --bind 127.0.0.1` from the repository root and open [localhost:3000](http://localhost:3000).
 
-## What You Will Find Here
+## Maintenance
 
-- Selected product-oriented side projects
-- Full-stack applications and APIs
-- Engineering write-ups and architecture notes
-- Live demos and project links
-- Experiments around AI, performance and developer tooling
+- Edit the introduction, professional experience, About section, skills, projects and contact details in `index.html`. The print stylesheet condenses this content into a one-page A4 résumé.
+- Layout and theme colors live in `style.css`. Responsive and print styles live in `mediaqueries.css`.
+- `script.js` controls the theme and email copy button. Navigation and project notes work without JavaScript.
+- The portrait uses the GitHub avatar. If it fails to load, the script switches to `assets/profile.jpg`. Update this fallback when changing the avatar.
+- DM Sans, Newsreader and Mrs Saint Delafield are served locally with their SIL Open Font Licenses in `assets/fonts/`.
+- Publish the repository root as a static site. No build step or API keys are required.
 
-## Featured Projects
-
-| Project | What it demonstrates |
-| --- | --- |
-| [Offline-First Reading Assistant](https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant) | Offline-first architecture, IndexedDB, Canvas, network awareness and synchronization |
-| [Daily Task Tracker](https://github.com/BhanwarLalSuthar/Daily-Task-Tracker-App) | Product development and practical application design |
-
-## Portfolio Direction
-
-This portfolio is intentionally curated around **engineering depth**, not the number of repositories.
-
-Older tutorial, clone and assignment repositories are kept on GitHub as historical work but are not the focus of this portfolio.
-
-## Links
-
-- [GitHub](https://github.com/BhanwarLalSuthar)
-- [LinkedIn](https://www.linkedin.com/in/bhanwar-lal-suthar/)
+[GitHub](https://github.com/BhanwarLalSuthar) · [LinkedIn](https://www.linkedin.com/in/bhanwar-lal-suthar/)
