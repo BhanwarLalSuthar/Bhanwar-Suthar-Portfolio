@@ -1,3 +1,13 @@
+const portrait = document.querySelector('.portrait')
+function useLocalPortrait() {
+  portrait.src = 'assets/profile.jpg'
+}
+if (portrait.complete) {
+  if (!portrait.naturalWidth) useLocalPortrait()
+} else {
+  portrait.addEventListener('error', useLocalPortrait, { once: true })
+}
+
 const theme = document.querySelector('#theme')
 const root = document.documentElement
 theme.hidden = false
