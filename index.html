@@ -35,6 +35,8 @@
     <a class="signature" href="#top" aria-label="Bhanwar, home">Bhanwar</a>
     <nav aria-label="Main">
       <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -54,7 +56,7 @@
         </div>
       </div>
       <img class="portrait" src="https://avatars.githubusercontent.com/u/140010427?s=640" referrerpolicy="no-referrer" width="460" height="460" alt="Bhanwar Lal Suthar">
-      <p class="bio">I build web apps with React and TypeScript. On the backend, I work with Node.js, Python and PostgreSQL.</p>
+      <p class="bio">I build attendance software at ResolveBiz, from the APIs that process biometric punches to the reports people use to check their hours.</p>
       <div class="actions">
         <a class="button" href="mailto:bhawarsuthar7023@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
         <a href="https://github.com/BhanwarLalSuthar"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -65,10 +67,60 @@
     <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">Professional Experience</h2>
       <article class="position">
-        <h3>ResolveBiz Services and Apps Private Limited</h3>
-        <p class="role">Software Developer</p>
-        <p class="period">Current role</p>
+        <h3>ResolveBiz Services and Apps Pvt. Ltd. (Ezii)</h3>
+        <p class="role">Junior Software Developer</p>
+        <p class="period"><time datetime="2025-08">Aug 2025</time> – Present</p>
+        <div class="work">
+          <p>I’m the primary developer for Ezii’s Attendance product. I work across the React and TypeScript interface, Node.js and Express APIs, and PostgreSQL database.</p>
+          <ul>
+            <li>Calculate hours, overtime and shortfalls for shift reports and let employees correct missed punches.</li>
+            <li>Match biometric punches to employees and filter out duplicates when devices sync.</li>
+            <li>Tune PostgreSQL queries and use indexes and partitions to manage large attendance logs.</li>
+            <li>Sync leave records with attendance through RabbitMQ and route failed events to a dead-letter queue.</li>
+            <li>Trace bugs across the interface, APIs, database and deployments, then work with QA to verify fixes.</li>
+          </ul>
+        </div>
       </article>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About me</h2>
+      <p>I studied mathematics and learned full-stack development alongside my degree. In Python, I built a <a href="https://github.com/BhanwarLalSuthar/TERMINAL-BASED-MAZE-SOLVER">maze solver</a> that showed breadth-first search in color. Watching the search spread through the maze made it easy to see why the first path to the exit was the shortest.</p>
+      <p>One problem I work on at Ezii is how to count a shift correctly when the data arrives out of order. A device might send the same punch twice, or a manager might approve leave after the shift ends. I like tracing these cases from the device logs all the way to the report.</p>
+      <p>My side projects give me room to explore other questions, like how to save image annotations offline or turn one research brief into drafts for three audiences. Outside work, I enjoy chess and travel.</p>
+
+      <h3>Education &amp; training</h3>
+      <dl class="education">
+        <dt>B.Sc. in Mathematics</dt>
+        <dd>Jai Narain Vyas University, Jodhpur <span>2025</span></dd>
+        <dt>Full-Stack Web Development</dt>
+        <dd>Career Accelerator Program, Prepleaf by Masai <span>2023 – 2025</span></dd>
+      </dl>
+      <h3>Recognition</h3>
+      <p class="recognition">I was among the top 3% selected for the Google DevFest open-source contribution event at Google’s Bengaluru office on <time datetime="2026-10-24">24 October 2026</time>.</p>
+      <details>
+        <summary>Certifications</summary>
+        <ul>
+          <li>Certified Web Professional – Web Developer (CWP)</li>
+          <li>TECHEDGE 2023</li>
+          <li>ZMC Certificate</li>
+          <li>Certificate of Excellence</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">Technical Skills</h2>
+      <dl>
+        <dt>Languages</dt><dd>TypeScript, JavaScript, Python, SQL</dd>
+        <dt>Frontend</dt><dd>React, Next.js, Redux, HTML5, CSS3, Chakra UI</dd>
+        <dt>Backend &amp; APIs</dt><dd>Node.js, Express.js, Django, Flask, REST APIs</dd>
+        <dt>Data</dt><dd>PostgreSQL, MongoDB, IndexedDB, Drizzle ORM, indexing and partitioning</dd>
+        <dt>Integrations</dt><dd>RabbitMQ, event-driven workflows, API integration</dd>
+        <dt>Generative AI</dt><dd>LangChain, Gemini, Tavily, prompt design</dd>
+        <dt>Tools</dt><dd>Git, GitHub, Vite, Azure DevOps</dd>
+        <dt>Fundamentals</dt><dd>Data structures, algorithms, object-oriented programming</dd>
+      </dl>
     </section>
 
     <section id="projects" aria-labelledby="project-heading">
@@ -77,50 +129,103 @@
         <a href="https://github.com/BhanwarLalSuthar?tab=repositories">All projects <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <article class="project">
-        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5v15C6 19 9 19 12 21c3-2 6-2 10-1.5v-15C19 4 15 4 12 6Zm0 0v15"/></svg>
+        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6Z"/></svg>
         <div>
-          <h3><a href="https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant">Offline-First Reading Assistant <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>Draw on documents and save annotations in the browser, even when the connection drops.</p>
+          <h3>Social Media Post Creator</h3>
+          <p>Turn a topic into a research summary and drafts for LinkedIn, Twitter and Instagram.</p>
+          <p class="stack">React · Python · Flask · LangChain · Gemini · Tavily</p>
           <details>
-            <summary>Engineering notes</summary>
-            <p>Reloading a page clears its canvas. To keep drawings between visits, I store each annotation in IndexedDB with a key and a flag for pending changes. The prototype simulates a sync when the browser reconnects. The data stays on the device.</p>
+            <summary aria-label="Project details for Social Media Post Creator">Project details</summary>
+            <p>I built Web to Post so writers can research a topic once, then compare how the same ideas read on three different platforms.</p>
+            <h4>Key features</h4>
+            <ul>
+              <li>Gather up to five web results with Tavily and condense the findings into four or five points.</li>
+              <li>Generate a professional LinkedIn post, a short tweet and a conversational Instagram caption.</li>
+              <li>Show the summary and drafts together for review before posting.</li>
+            </ul>
+            <h4>Engineering insights</h4>
+            <p>The Flask API runs the search and summary once. I use LangChain to run three prompts in parallel against that summary. Each prompt sets its own tone and length, so I can adjust one platform’s output without changing how the app gathers research.</p>
+            <a class="source" href="https://github.com/BhanwarLalSuthar/web-to-post/blob/main/backend/app.py">See the generation pipeline <svg aria-hidden="true"><use href="#external"/></svg></a>
           </details>
         </div>
-        <a class="demo" href="https://offline-first-reading-assistant.vercel.app/">Live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <div class="resources">
+          <a href="https://github.com/BhanwarLalSuthar/web-to-post" aria-label="View code for Social Media Post Creator">View code <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+      <article class="project">
+        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>
+        <div>
+          <h3>SkinStore Clone</h3>
+          <p>A skincare storefront with live product search and rotating promotions.</p>
+          <p class="stack">React · JavaScript · Chakra UI · React Context · JSON Server</p>
+          <details>
+            <summary aria-label="Project details for SkinStore Clone">Project details</summary>
+            <p>I recreated the product discovery part of SkinStore to explore how a storefront can show the same catalog in a search dropdown, product cards and promotional collections.</p>
+            <h4>Key features</h4>
+            <ul>
+              <li>Search by part of a product name, regardless of capitalization, and see matching names and prices.</li>
+              <li>Switch between promotional collections and browse product carousels.</li>
+              <li>Load product information from a mock API so catalog changes can appear without rewriting the page.</li>
+            </ul>
+            <h4>Engineering insights</h4>
+            <p>The product provider loads the catalog into React Context. The search field filters that list locally, so each keystroke updates results without another API request. This works for a small catalog. A larger one would benefit from server-side search and pagination.</p>
+            <a class="source" href="https://github.com/BhanwarLalSuthar/Skinstore-clone/blob/main/skinStore.com-react-app/src/components/Search.jsx">See the search component <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </details>
+        </div>
+        <div class="resources">
+          <a href="https://github.com/BhanwarLalSuthar/Skinstore-clone" aria-label="View code for SkinStore Clone">View code <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://polite-melomakarona-cab049.netlify.app/" aria-label="Live demo of SkinStore Clone">Live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </article>
+      <article class="project">
+        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 4.5v15C6 19 9 19 12 21c3-2 6-2 10-1.5v-15C19 4 15 4 12 6Zm0 0v15"/></svg>
+        <div>
+          <h3>Offline-First Reading Assistant</h3>
+          <p>Preview local documents and annotate images offline in the browser.</p>
+          <p class="stack">React · Vite · Canvas API · IndexedDB · Intersection Observer</p>
+          <details>
+            <summary aria-label="Project details for Offline-First Reading Assistant">Project details</summary>
+            <p>I wanted to keep the original image intact while letting a reader mark it up. The viewer places a transparent canvas over the image and saves the drawing separately.</p>
+            <h4>Key features</h4>
+            <ul>
+              <li>Preview PDFs and text files, or open an image to draw and erase with a mouse or touch.</li>
+              <li>Save annotations locally and download the marked-up image as a PNG.</li>
+              <li>Show connection and sync status as the browser goes offline and reconnects.</li>
+            </ul>
+            <h4>Engineering insights</h4>
+            <p>I save the canvas to IndexedDB after each stroke, keyed by file name. This lets the viewer restore drawings, but two files with the same name can share a key. The prototype simulates sync on reconnect. Annotations stay on the device.</p>
+            <a class="source" href="https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant/blob/main/frontend/src/components/DocumentViwer/Annotation/annotationStorage.js">See how annotations are stored <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </details>
+        </div>
+        <div class="resources">
+          <a href="https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant" aria-label="View code for Offline-First Reading Assistant">View code <svg aria-hidden="true"><use href="#external"/></svg></a>
+          <a href="https://offline-first-reading-assistant.vercel.app/" aria-label="Live demo of Offline-First Reading Assistant">Live demo <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
       </article>
       <article class="project">
         <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
         <div>
-          <h3><a href="https://github.com/BhanwarLalSuthar/smart-meeting-planner">Smart Meeting Planner <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>A Django app that compares busy hours across calendars and suggests up to three times everyone can meet.</p>
+          <h3>Smart Meeting Planner</h3>
+          <p>Find up to three shared openings that fit a group’s meeting length.</p>
+          <p class="stack">Python · Django · JavaScript · REST APIs</p>
           <details>
-            <summary>Engineering notes</summary>
-            <p>I represent each time as minutes after midnight and find the gaps in each person’s workday. The planner walks two sorted lists at a time to find where the gaps overlap. If the shared list becomes empty, the search can stop early.</p>
+            <summary aria-label="Project details for Smart Meeting Planner">Project details</summary>
+            <p>If I’m free from 10 a.m. to noon and you’re free from 11 a.m. to 1 p.m., we can meet from 11 a.m. to noon. I built a planner that applies the same logic to a group.</p>
+            <h4>Key features</h4>
+            <ul>
+              <li>Enter busy times and a minimum meeting duration in minutes.</li>
+              <li>Find shared openings within a 9 a.m. to 6 p.m. workday.</li>
+              <li>Book a suggested window and inspect each participant’s calendar by user ID.</li>
+            </ul>
+            <h4>Engineering insights</h4>
+            <p>I convert times to minutes after midnight and find the gaps in each schedule. The planner compares two sorted lists of gaps at a time and carries the overlap forward. If the list becomes empty, the search can stop. The prototype stores bookings in memory, so a restart clears them.</p>
+            <a class="source" href="https://github.com/BhanwarLalSuthar/smart-meeting-planner/blob/master/planner/views.py">See the scheduling algorithm <svg aria-hidden="true"><use href="#external"/></svg></a>
           </details>
         </div>
-      </article>
-      <article class="project">
-        <svg class="project-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 9 15M22 2l-7 20-6-7-7-6Z"/></svg>
-        <div>
-          <h3><a href="https://github.com/BhanwarLalSuthar/web-to-post">Web to Post <svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-          <p>Turn a topic into a research summary and draft posts for LinkedIn, Twitter and Instagram.</p>
-          <details>
-            <summary>Engineering notes</summary>
-            <p>A Flask endpoint gathers up to five search results and condenses them into one brief. Three LangChain prompts use the brief in parallel, with a different length and tone for each platform.</p>
-          </details>
+        <div class="resources">
+          <a href="https://github.com/BhanwarLalSuthar/smart-meeting-planner" aria-label="View code for Smart Meeting Planner">View code <svg aria-hidden="true"><use href="#external"/></svg></a>
         </div>
       </article>
-    </section>
-
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About me</h2>
-      <p>I studied mathematics at Jai Narain Vyas University in Jodhpur and web development through Prepleaf by Masai. One of my first Python projects was a <a href="https://github.com/BhanwarLalSuthar/TERMINAL-BASED-MAZE-SOLVER">terminal maze solver</a> that uses color to show how breadth-first search works.</p>
-      <p>I’m currently exploring how web apps can keep working offline. Away from the keyboard, I enjoy chess and travel.</p>
-      <dl id="skills">
-        <dt>Frontend</dt><dd>React, Next.js, TypeScript, HTML, CSS</dd>
-        <dt>Backend</dt><dd>Node.js, Express, Python, Django, Flask</dd>
-        <dt>Databases</dt><dd>PostgreSQL, MongoDB, IndexedDB</dd>
-      </dl>
     </section>
   </main>
 
