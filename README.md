@@ -1,33 +1,23 @@
 # Bhanwar Lal Suthar — Portfolio
 
-Personal portfolio for selected software engineering work.
+My software development portfolio, illustrated with day and night views of Jodhpur. Each project links to its source and includes a short note on an engineering decision.
 
-## Focus
-
-I am a Software Developer focused on building full-stack applications and backend systems with React, TypeScript, Node.js, PostgreSQL and Python, with growing interest in scalable systems and practical GenAI applications.
-
-## What You Will Find Here
-
-- Selected product-oriented side projects
-- Full-stack applications and APIs
-- Engineering write-ups and architecture notes
-- Live demos and project links
-- Experiments around AI, performance and developer tooling
-
-## Featured Projects
-
-| Project | What it demonstrates |
+| Selected work | Engineering notes |
 | --- | --- |
-| [Offline-First Reading Assistant](https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant) | Offline-first architecture, IndexedDB, Canvas, network awareness and synchronization |
-| [Daily Task Tracker](https://github.com/BhanwarLalSuthar/Daily-Task-Tracker-App) | Product development and practical application design |
+| [Offline-First Reading Assistant](https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant) · [Demo](https://offline-first-reading-assistant.vercel.app/) | Drawing with Canvas, storing annotations in IndexedDB and simulating sync |
+| [Smart Meeting Planner](https://github.com/BhanwarLalSuthar/smart-meeting-planner) | Finding shared gaps across calendars in Python and Django |
+| [Web to Post](https://github.com/BhanwarLalSuthar/web-to-post) | Sharing a research summary across parallel writing prompts in Flask |
 
-## Portfolio Direction
+## Local preview
 
-This portfolio is intentionally curated around **engineering depth**, not the number of repositories.
+Run `python3 -m http.server 3000 --bind 127.0.0.1` from the repository root and open [localhost:3000](http://localhost:3000).
 
-Older tutorial, clone and assignment repositories are kept on GitHub as historical work but are not the focus of this portfolio.
+## Maintenance
 
-## Links
+- Edit the text, links and project notes in `index.html`. The project illustrations are three stacked panels in `assets/projects.webp`.
+- Base styles and theme colors live in `style.css`. Responsive layouts live in `mediaqueries.css`.
+- `script.js` controls the theme, mobile navigation, India time and email copy button. Project notes use native HTML disclosure controls.
+- Fonts are served locally. The SIL Open Font Licenses for Jersey 10, DM Sans and IBM Plex Mono are in `assets/fonts/`.
+- Publish the repository root as a static site. No build command or API keys are required.
 
-- [GitHub](https://github.com/BhanwarLalSuthar)
-- [LinkedIn](https://www.linkedin.com/in/bhanwar-lal-suthar/)
+[GitHub](https://github.com/BhanwarLalSuthar) · [LinkedIn](https://www.linkedin.com/in/bhanwar-lal-suthar/)

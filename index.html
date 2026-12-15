@@ -1,394 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bhanwar's Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-  </head>
-  <body>
-    <nav id="desktop-nav">
-      <div class="logo">Bhanwar lal Suthar</div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bhanwar Lal Suthar — Software Developer</title>
+  <meta name="description" content="Software developer Bhanwar Lal Suthar on building full-stack apps, offline document tools and backend systems with React, Node.js and Python.">
+  <meta property="og:title" content="Bhanwar Lal Suthar — Software Developer">
+  <meta property="og:description" content="Selected software projects and engineering notes from Bhanwar Lal Suthar.">
+  <meta property="og:image" content="https://bhanwar-suthar-portfolio.netlify.app/assets/day.webp">
+  <link rel="icon" href="assets/chai.svg">
+  <link rel="preload" href="assets/fonts/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'night') document.documentElement.dataset.theme = 'night'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mediaqueries.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#profile">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol viewBox="0 0 24 24" id="down"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="download"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol viewBox="0 0 24 24" id="mail"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol viewBox="0 0 24 24" id="linkedin">
+      <path stroke="none" fill="currentColor" fill-rule="evenodd" d="M3.5 1h17A2.5 2.5 0 0 1 23 3.5v17a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 1 20.5v-17A2.5 2.5 0 0 1 3.5 1ZM4.4 9h3.2v10.5H4.4zm1.6-5a1.86 1.86 0 1 0 .01 3.72A1.86 1.86 0 0 0 6 4zm4 5v10.5h3.2V14c0-1.7.65-2.45 1.96-2.45 1.25 0 1.64.95 1.64 2.45v5.5H20v-6.1c0-3.1-1.1-4.66-3.8-4.66-1.53 0-2.6.86-3.12 1.7V9z"/>
+    </symbol>
+    <symbol viewBox="0 0 24 24" id="github">
+      <path stroke="none" fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.7.08-.7 1.17.09 1.79 1.21 1.79 1.21 1.04 1.78 2.72 1.27 3.39.97.11-.75.41-1.27.74-1.56-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.2a11.05 11.05 0 0 1 5.82 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.6.24 2.78.12 3.07.75.82 1.2 1.86 1.2 3.13 0 4.46-2.73 5.44-5.32 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+  </svg>
+  <header id="home">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Bhanwar, home"><img src="assets/chai.svg" alt="" width="36" height="36">Bhanwar</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="Night mode" aria-pressed="false" title="Toggle day and night" type="button" hidden>
+          <svg class="moon pixel" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h5v2h-2v6h2v2h2v2h6v3h-2v2h-2v2h-3v1H9v-1H6v-2H4v-3H2V8h2V6h2V4h3zM18 3h2v2h2v2h-2v2h-2V7h-2V5h2z"/></svg>
+          <svg class="sun pixel" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 0h2v4h-2zm0 20h2v4h-2zM0 11h4v2H0zm20 0h4v2h-4zM3 3h3v3H3zm15 0h3v3h-3zM3 18h3v3H3zm15 0h3v3h-3zM9 6h6v2h2v2h1v4h-1v2h-2v2H9v-2H7v-2H6v-4h1V8h2z"/></svg>
+        </button>
+        <a class="button resume" href="assets/BhanwarLalSuthar-AlgorithmDeveloperIntern-6lan.pdf" download="Bhanwar-Lal-Suthar-Resume.pdf">Resume <svg aria-hidden="true"><use href="#download"/></svg></a>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="profile" aria-labelledby="name">
+      <div class="wrap intro">
+        <p class="place">
+          <svg viewBox="0 0 16 20" class="pixel" aria-hidden="true"><path d="M4 0h8v2h2v2h2v7h-2v2h-2v2h-2v3H9v2H7v-2H6v-3H4v-2H2v-2H0V4h2V2h2z"/><path fill="#fff0c6" d="M6 4h4v1h1v4h-1v1H6V9H5V5h1z"/></svg>
+          Jodhpur, India <span id="clock"></span>
+        </p>
+        <h1 id="name">Bhanwar Lal Suthar<span>.</span></h1>
+        <p class="role">Software Developer<span aria-hidden="true"></span></p>
+        <p class="bio">I build full-stack applications and backend systems with React, TypeScript, Node.js and Python.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View projects <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <div class="socials">
+            <a href="https://github.com/BhanwarLalSuthar" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a>
+            <a href="https://www.linkedin.com/in/bhanwar-lal-suthar/" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+            <a href="mailto:bhawarsuthar7023@gmail.com" aria-label="Email Bhanwar" title="Email Bhanwar"><svg aria-hidden="true"><use href="#mail"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap work" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">
+          <svg class="pixel" viewBox="0 0 30 24" aria-hidden="true">
+            <path d="M0 2h2V0h10v2h3v2h11v2h2v3h2v6h-1v4h-1v4H2v-2H0z"/>
+            <path fill="#e98936" d="M2 2h9v2h3v2h12v3H5v2H4v5H2z"/>
+            <path fill="#fff1d1" d="M6 7h18v2H6z"/>
+            <path fill="#ffc55a" d="M6 11h22v3h-1v4h-1v3H4v-3h1v-4h1z"/>
+            <path fill="#ffe498" d="M6 11h22v2H6z"/>
+          </svg>
+          Selected Projects
+        </h2>
+        <a class="more" href="https://github.com/BhanwarLalSuthar?tab=repositories">View all on GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="projects">
+        <article>
+          <div class="cover book"></div>
+          <h3><a href="https://github.com/BhanwarLalSuthar/Offline-First-Reading-Assistant">Offline-First Reading Assistant<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>Draw and label documents in the browser. Your notes stay on the device, even if the connection drops.</p>
+          <p class="stack">React · Canvas · IndexedDB</p>
+          <details>
+            <summary>Engineering notes</summary>
+            <p>Drawing on a canvas is fast, but reloading the page clears it. I store each annotation in IndexedDB with a key and a flag for pending changes. When the browser comes back online, a simulated sync pass clears those flags. The prototype keeps the data local.</p>
+            <a class="more" href="https://offline-first-reading-assistant.vercel.app/">Try the reader <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </details>
+        </article>
+        <article>
+          <div class="cover calendar"></div>
+          <h3><a href="https://github.com/BhanwarLalSuthar/smart-meeting-planner">Smart Meeting Planner<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>Find a time to meet by comparing busy hours across calendars and suggesting up to three shared openings.</p>
+          <p class="stack">Python · Django · JavaScript</p>
+          <details>
+            <summary>Engineering notes</summary>
+            <p>The planner represents each time as minutes after midnight. It works out the gaps in each person’s day, then walks two sorted lists at a time to find where the gaps overlap. If the shared list becomes empty, the search can stop early.</p>
+          </details>
+        </article>
+        <article>
+          <div class="cover computer"></div>
+          <h3><a href="https://github.com/BhanwarLalSuthar/web-to-post">Web to Post<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+          <p>Turn a topic into a research summary and separate drafts for LinkedIn, Twitter and Instagram.</p>
+          <p class="stack">React · Flask · LangChain</p>
+          <details>
+            <summary>Engineering notes</summary>
+            <p>A Flask endpoint gathers up to five search results and condenses them into one brief. Three prompts use that same brief in parallel. Each one sets its own constraints, like a character limit for Twitter or a more conversational tone for Instagram.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap about" id="about" aria-labelledby="about-title">
       <div>
-        <ul class="nav-links">
-          <li><a href="#desktop-nav">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li>
-            <a href="./assets/BhanwarLalSuthar-AlgorithmDeveloperIntern-6lan.pdf" download>
-              <button class="btn btn-color-2">Download Resume</button>
-            </a>
-          </li> 
-          
-        </ul>
+        <h2 id="about-title">About me</h2>
+        <p>I studied mathematics at JNVU in Jodhpur and web development through Prepleaf by Masai. One of my first Python projects was a <a class="inline" href="https://github.com/BhanwarLalSuthar/TERMINAL-BASED-MAZE-SOLVER">terminal maze solver</a>. I used color to show how breadth-first search explores a maze one step at a time.</p>
+        <p>These days I’m interested in what happens when an app loses its connection, how a database handles more work, and where AI can save someone time. Away from the keyboard, I enjoy chess and travel.</p>
+        <a class="more" href="assets/BhanwarLalSuthar-AlgorithmDeveloperIntern-6lan.pdf">Read my resume <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Bhanwar Lal Suthar</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#desktop-nav" onclick="toggleMenu()">Home</a></li>
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#skills" onclick="toggleMenu()">Skills</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-    <section id="profile">
-      <div class="section__pic-container">
-        <img src="./assets/Black_Simple_Circle_Typography_Fashion_Logo-removebg-preview (1).png" alt="Bhanwar Lal Suthar profile picture" />
-      </div>
-      <div class="section__text">
-        <p class="section__text__p1">Hello, I'm</p>
-        <h1 class="title">Bhanwar Lal Suthar</h1>
-        <p class="section__text__p2">Algorithm Developer</p>
-        <div class="btn-container">
-          <button
-            class="btn btn-color-2"
-            onclick="window.open('./assets/BhanwarLalSuthar-AlgorithmDeveloperIntern-6lan.pdf')"
-          >
-            View Resume
-          </button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact me
-          </button>
-        </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My LinkedIn profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/bhanwar-lal-suthar/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github profile"
-            class="icon"
-            onclick="location.href='https://github.com/BhanwarLalSuthar'"
-          />
-          <img
-            src="./assets/leetcode.png"
-            alt="My Leetcode profile"
-            class="icon"
-            onclick="location.href='https://leetcode.com/Bhanwar_lal/'"
-          />
-        </div>
-      </div>
+      <dl id="skills">
+        <dt>Frontend</dt><dd>React, Next.js, TypeScript, HTML, CSS</dd>
+        <dt>Backend</dt><dd>Node.js, Express, Python, Django, Flask</dd>
+        <dt>Data</dt><dd>PostgreSQL, MongoDB, IndexedDB</dd>
+        <dt>Tools</dt><dd>Git, GitHub, VS Code, Vite</dd>
+      </dl>
     </section>
-    <section id="about">
-      <p class="section__text__p1">Quality development is the cornerstone of thriving commerce.</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section__pic-container">
-          <img
-            src="./assets/indian-male-programmer-short-beard-glasses-sporting-a-crew-cut-immersed-in-coding-on-his-macbook-465953277-removebg-preview.png"
-            alt="Profile picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-containers">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="skills icon"
-                class="icon"
-              />
-              <h3>Achievement</h3>
-              <p>⁕ Hukumu Hackathon Certificate <br /><br>⁕ Zoom marathon Challenge Certificate</p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>Full Stack Web Developer - Prepleaf By Masai<br />B.Sc. Bachelors Degree</p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              Greetings! I'm Bhanwar Lal Suthar, an ardent Full Stack Developer with a flair for Python, DSA, and web technologies 🌐. Adept at problem-solving 💡 and a maestro of multitasking ⏰, I harness the power of VSCode, Git, and GitHub to craft digital solutions 🛠️. As a Mathematics enthusiast at JNVU Jodhpur 🎓, I'm also honing my skills through Masai School's Prepleaf program 🚀. When not coding, I'm a chess strategist ♟️ and a globe-trotter 🌍. Ready to collaborate and innovate! 👨‍💻✨
-            </p>
-          </div>
-        </div>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <div class="email">
+        <a href="mailto:bhawarsuthar7023@gmail.com">bhawarsuthar7023@gmail.com</a>
+        <button type="button" id="copy" title="Copy email address" aria-label="Copy email address" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg>
+        </button>
+        <span role="status"></span>
       </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#skills'"
-      />
-    </section>
-    <section id="skills">
-      <p class="section__text__p1"> </p>
-      <h1 class="title">Explore My</h1>
-      <div class="skills-details-container">
-        <div class="about-containers">
-          <div class="details-container">
-            <h1 class="skills-sub-title">Skills</h1>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/download.jpg"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/dsa_logo.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>DSA</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/html.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML5</h3>
-
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/css.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS3</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/git.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                </div>
-              </article>
-              
-            </div>
-          </div>
-          <div class="details-container">
-            <h2 class="skills-sub-title">Tools</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/vscode.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>VS Code</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/replit.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Replit</h3>
-
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/github.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>GitHub</h3>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/NETLIFY.png"
-                  alt="skills icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Netlify</h3>
-                </div>
-              </article>
-          
-            </div>
-          </div>
-        </div>
+      <a href="tel:+917023442609">+91 70234 42609</a>
+      <img class="cat" src="assets/cat.webp" width="680" height="283" alt="" loading="lazy">
+      <div class="footer-links">
+        <a href="https://github.com/BhanwarLalSuthar">GitHub</a>
+        <a href="https://www.linkedin.com/in/bhanwar-lal-suthar/">LinkedIn</a>
+        <a href="https://leetcode.com/Bhanwar_lal/">LeetCode</a>
+        <a href="#home">Back to top <svg aria-hidden="true"><use href="#down"/></svg></a>
       </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
-           
-    <section id="projects">
-      <p class="section__text__p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="skills-details-container">
-        <div class="about-containers">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/Screenshot 2024-02-04 185256.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills-sub-title project-title">Terminal Based Maze Solver</h2>
-            <p class = "project-description">👉 Developed a maze-solving application using Breadth-First Search (BFS) and backtracking algorithms for optimal traversal efficiency.</p>
-            <br>
-            <p class = "project-description">👉 Integrated color-coded visualization to enhance user engagement and provide a clear representation of the algorithm's progress.</p>
-            <br>
-            <h2>Tech Stack</h2>
-            <h5 class = "project-description1">→ Python </h5>
-            <h5 class = "project-description1">→ BFS Algorithm</h5>
-            <h5 class = "project-description1">→ Backtracking</h5>
-
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/BhawarSuthar7023/TERMINAL-BASED-MAZE-SOLVER'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/typing-test-typing-master-35.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills-sub-title project-title">Terminal Based Typing Master</h2>
-            <p class = "project-description">👉Utilized file handling and JSON for storing and managing user profiles, allowing seamless tracking of performance and exercise history across sessions.</p>
-            <br>
-            <p class = "project-description">👉   Implemented an intuitive terminal interface that offers real-time feedback during typing exercises, enhancing the user learning experience.</p>
-            <br>
-            <h2>Tech Stack</h2>
-            <h5 class = "project-description1">→ Python </h5>
-            <h5 class = "project-description1">→ File Handling</h5>
-            <h5 class = "project-description1">→ JSON</h5>
-            <h5 class = "project-description1">→ Termcolor Module</h5>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/BhawarSuthar7023/terminal-based-typing-master-'"
-              >
-                Github
-              </button>
-
-            </div>
-          </div>
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/redmine_datepicker.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="skills-sub-title project-title">Tkinter to build GUI Calender</h2>
-            
-            <p class = "project-description">👉Implemented functionality for seamless navigation between months and years, enabling users to easily move forward or backward in the calendar.</p>
-            <br>
-            <p class = "project-description">👉  Enhanced user experience by providing an intuitive interface for efficient date selection and exploration within different months and years.
-            </p>
-            <br>
-            <h2>Tech Stack</h2>
-            <h5 class = "project-description1">→ Python </h5>
-            <h5 class = "project-description1">→ Tkinter Module </h5>
-      
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/BhawarSuthar7023/week2-Project-2-Using-Tkinter-to-build-GUI-Calendar'"
-              >
-                Github
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
-    <section id="contact">
-      <p class="section__text__p1">Get in Touch</p>
-      <h1 class="title">Let's talk & chats</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email icon"
-            class="icon contact-icon email-icon"
-          />
-          <p><a href="mailto:bhawarsuthar7023@gmail.com">bhawarsuthar7023@gmail.com</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/github.png"
-            alt="Github icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://github.com/BhawarSuthar7023" target="_blank">GitHub</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn icon"
-            class="icon contact-icon"
-          />
-          <p><a href="https://www.linkedin.com/in/bhanwar-lal-suthar/">LinkedIn</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/call-icon-2048x2048-9fglrllu.png"
-            alt="Contact icon"
-            class="icon contact-icon email-icon"
-          />
-          <p>+91 7023442609</p>
-        </div>
-      </div>
-    </section>
-    <footer>
-      
-      <p>Copyright &#169; 2024 Bhanwar Lal Suthar. All Rights Reserved.</p>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+    </div>
+  </footer>
+</body>
 </html>
